@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binary Code Learning Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(to right, #00b4db, #0083b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: #ccc;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background-color: rgba(0, 131, 176, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            color: #a0e7ff;
+        }
+
+        .progress-container {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 20px;
+            background-color: #333;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #00b4db, #0083b0);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .translation-container {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+        }
+
+        .input-container {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .binary-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .input-hint {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .keyboard-container {
+            margin-bottom: 20px;
+        }
+
+        .keyboard-title {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .keyboard {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+        }
+
+        .key {
+            background-color: rgba(0, 180, 219, 0.1);
+            border-radius: 8px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(0, 180, 219, 0.3);
+        }
+
+        .key:hover {
+            background-color: rgba(0, 180, 219, 0.2);
+            transform: translateY(-3px);
+            border-color: rgba(0, 180, 219, 0.6);
+        }
+
+        .key.active {
+            background-color: rgba(0, 180, 219, 0.3);
+            box-shadow: 0 0 15px rgba(0, 180, 219, 0.5);
+            border-color: #00b4db;
+        }
+
+        .key.inactive {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .key.inactive:hover {
+            transform: none;
+            background-color: rgba(0, 180, 219, 0.1);
+            border-color: rgba(0, 180, 219, 0.3);
+        }
+
+        .letter {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .code {
+            font-size: 0.9rem;
+            color: #00ff9d;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .clear-btn {
+            background-color: #ff416c;
+            color: white;
+        }
+
+        .clear-btn:hover {
+            background-color: #ff4b2b;
+        }
+
+        .hint-btn {
+            background-color: #4A00E0;
+            color: white;
+        }
+
+        .hint-btn:hover {
+            background-color: #8E2DE2;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .success {
+            background-color: rgba(0, 180, 219, 0.3);
+            color: #00b4db;
+            display: block;
+            border: 1px solid rgba(0, 180, 219, 0.5);
+        }
+
+        .error {
+            background-color: rgba(255, 65, 108, 0.3);
+            color: #ff416c;
+            display: block;
+            border: 1px solid rgba(255, 65, 108, 0.5);
+        }
+
+        .info {
+            background-color: rgba(142, 45, 226, 0.3);
+            color: #8E2DE2;
+            display: block;
+            border: 1px solid rgba(142, 45, 226, 0.5);
+        }
+
+        .binary-guide {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .binary-guide h3 {
+            color: #00b4db;
+            margin-bottom: 10px;
+        }
+
+        .binary-guide p {
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .keyboard {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .keyboard {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Binary Code Learning Tool</h1>
+            <p class="subtitle">Practice converting between letters and their 8-bit binary representations</p>
+            <div class="info-box">
+                <strong>Tip:</strong> Each letter is represented by 8 bits (0s and 1s). Type the binary code for letters to practice.
+            </div>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-label">
+                <span>Progress:</span>
+                <span id="progress-count">0/10</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" id="progress-bar"></div>
+            </div>
+        </div>
+        
+        <div class="translation-container" id="translation">
+            Type binary code below...
+        </div>
+        
+        <div class="input-container">
+            <input type="text" class="binary-input" id="binary-input" placeholder="Enter 8-bit binary code (e.g., 01000001 for 'A')" autocomplete="off">
+            <p class="input-hint">Enter 8-bit binary sequences separated by spaces for different letters</p>
+        </div>
+        
+        <div class="keyboard-container">
+            <h3 class="keyboard-title">Binary Code Reference (ASCII Uppercase)</h3>
+            <div class="keyboard" id="keyboard">
+                <!-- Keyboard will be generated by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="hint-btn" id="hint-btn">Show Hint</button>
+            <button class="clear-btn" id="clear-btn">Clear</button>
+        </div>
+        
+        <div class="message" id="message"></div>
+        
+        <div class="binary-guide">
+            <h3>Understanding Binary Code</h3>
+            <p>Binary code represents text or computer processor instructions using the binary number system's two binary digits, 0 and 1. In ASCII encoding, each character (letter, number, symbol) is represented by a unique 8-bit binary sequence.</p>
+            <p><strong>Example:</strong> 'A' = 01000001 (65 in decimal), 'B' = 01000010 (66 in decimal)</p>
+        </div>
+    </div>
+
+    <script>
+        // Binary code dictionary for ASCII uppercase letters A-Z and numbers 0-9
+        const binaryCode = {
+            'A': '01000001', 'B': '01000010', 'C': '01000011', 'D': '01000100', 'E': '01000101',
+            'F': '01000110', 'G': '01000111', 'H': '01001000', 'I': '01001001', 'J': '01001010',
+            'K': '01001011', 'L': '01001100', 'M': '01001101', 'N': '01001110', 'O': '01001111',
+            'P': '01010000', 'Q': '01010001', 'R': '01010010', 'S': '01010011', 'T': '01010100',
+            'U': '01010101', 'V': '01010110', 'W': '01010111', 'X': '01011000', 'Y': '01011001',
+            'Z': '01011010', '0': '00110000', '1': '00110001', '2': '00110010', '3': '00110011',
+            '4': '00110100', '5': '00110101', '6': '00110110', '7': '00110111', '8': '00111000',
+            '9': '00111001'
+        };
+
+        // Reverse dictionary for decoding
+        const reverseBinary = {};
+        for (const [letter, code] of Object.entries(binaryCode)) {
+            reverseBinary[code] = letter;
+        }
+
+        // DOM elements
+        const translationElement = document.getElementById('translation');
+        const binaryInput = document.getElementById('binary-input');
+        const keyboardElement = document.getElementById('keyboard');
+        const clearButton = document.getElementById('clear-btn');
+        const hintButton = document.getElementById('hint-btn');
+        const progressCount = document.getElementById('progress-count');
+        const progressBar = document.getElementById('progress-bar');
+        const messageElement = document.getElementById('message');
+
+        // State variables
+        let correctCount = 0;
+        let keyboardActive = false;
+        let lastValidInput = '';
+
+        // Initialize the keyboard
+        function initializeKeyboard() {
+            keyboardElement.innerHTML = '';
+            
+            // Sort keys for better organization
+            const sortedKeys = Object.keys(binaryCode).sort();
+            
+            for (const letter of sortedKeys) {
+                const code = binaryCode[letter];
+                const keyElement = document.createElement('div');
+                keyElement.className = 'key inactive';
+                keyElement.innerHTML = `
+                    <div class="letter">${letter}</div>
+                    <div class="code">${code}</div>
+                `;
+                keyboardElement.appendChild(keyElement);
+            }
+        }
+
+        // Update the translation display and progress
+        function updateTranslation() {
+            const input = binaryInput.value.trim();
+            
+            if (!input) {
+                translationElement.textContent = 'Type binary code below...';
+                return;
+            }
+
+            // Split input by spaces to get individual binary codes
+            const codes = input.split(' ');
+            let translation = '';
+            let currentValidCount = 0;
+            let isValidSequence = true;
+            
+            for (const code of codes) {
+                // Clean up the code - remove any non-binary characters
+                const cleanCode = code.replace(/[^01]/g, '');
+                
+                if (cleanCode.length === 8 && reverseBinary[cleanCode]) {
+                    translation += reverseBinary[cleanCode];
+                    if (isValidSequence) {
+                        currentValidCount++;
+                    }
+                } else if (code === '') {
+                    // Handle multiple spaces (word separator)
+                    if (translation.length > 0 && !translation.endsWith(' ')) {
+                        translation += ' ';
+                    }
+                } else {
+                    // Invalid code
+                    if (cleanCode.length > 0) {
+                        translation += '?';
+                    }
+                    isValidSequence = false;
+                }
+            }
+            
+            translationElement.textContent = translation || 'Invalid binary code';
+            
+            // Update progress only if we have more valid characters than before
+            if (currentValidCount > correctCount) {
+                correctCount = currentValidCount;
+                updateProgress();
+                
+                // Check if we've reached 10 characters
+                if (correctCount >= 10 && !keyboardActive) {
+                    activateKeyboard();
+                }
+            }
+        }
+
+        // Update progress display
+        function updateProgress() {
+            const progressPercentage = Math.min((correctCount / 10) * 100, 100);
+            progressBar.style.width = `${progressPercentage}%`;
+            progressCount.textContent = `${correctCount}/10`;
+            
+            // Show a message when progress increases
+            if (correctCount > 0 && correctCount < 10) {
+                showMessage(`Great! ${correctCount} out of 10 characters correct. Keep going!`, 'info');
+            }
+        }
+
+        // Activate the keyboard
+        function activateKeyboard() {
+            keyboardActive = true;
+            const keys = document.querySelectorAll('.key');
+            keys.forEach(key => {
+                key.classList.remove('inactive');
+                key.classList.add('active');
+                
+                // Add click event to keys
+                key.addEventListener('click', function() {
+                    const letter = this.querySelector('.letter').textContent;
+                    const code = binaryCode[letter];
+                    
+                    if (binaryInput.value) {
+                        binaryInput.value += ' ' + code;
+                    } else {
+                        binaryInput.value = code;
+                    }
+                    
+                    updateTranslation();
+                });
+            });
+            
+            // Show success prompt
+            setTimeout(() => {
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0,0,0,0.8);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 1000;
+                `;
+                
+                modal.innerHTML = `
+                    <div style="
+                        background: linear-gradient(135deg, #0f2027, #203a43);
+                        padding: 40px;
+                        border-radius: 15px;
+                        max-width: 500px;
+                        text-align: center;
+                        border: 2px solid #00b4db;
+                        box-shadow: 0 0 30px rgba(0, 180, 219, 0.5);
+                    ">
+                        <h2 style="color: #00b4db; margin-bottom: 20px;">🎉 Congratulations!</h2>
+                        <p style="color: white; margin-bottom: 25px; font-size: 1.1rem;">
+                            You've successfully entered 10 correct binary codes!<br>
+                            The keyboard is now activated. You can click on letters to input their binary code.
+                        </p>
+                        <button id="close-modal" style="
+                            background: #00b4db;
+                            color: white;
+                            border: none;
+                            padding: 12px 30px;
+                            border-radius: 8px;
+                            font-size: 1rem;
+                            cursor: pointer;
+                            font-weight: bold;
+                        ">Continue Learning</button>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                
+                document.getElementById('close-modal').addEventListener('click', () => {
+                    document.body.removeChild(modal);
+                });
+                
+                showMessage('Keyboard activated! You can now click on letters to input binary code.', 'success');
+            }, 300);
+        }
+
+        // Show message
+        function showMessage(text, type) {
+            messageElement.textContent = text;
+            messageElement.className = 'message ' + type;
+            
+            setTimeout(() => {
+                messageElement.style.display = 'none';
+            }, 5000);
+        }
+
+        // Show a hint
+        function showHint() {
+            const letters = Object.keys(binaryCode);
+            const randomLetter = letters[Math.floor(Math.random() * letters.length)];
+            const code = binaryCode[randomLetter];
+            
+            showMessage(`Hint: The letter "${randomLetter}" is represented by ${code}`, 'info');
+        }
+
+        // Clear input and reset progress
+        function clearInput() {
+            binaryInput.value = '';
+            correctCount = 0;
+            updateProgress();
+            updateTranslation();
+            messageElement.style.display = 'none';
+        }
+
+        // Validate input to allow only 0, 1, and spaces
+        function validateBinaryInput(event) {
+            const key = event.key;
+            // Allow backspace, delete, tab, escape, enter, and arrow keys
+            if ([8, 9, 13, 27, 37, 38, 39, 40].includes(event.keyCode) ||
+                (event.ctrlKey && [65, 67, 86, 88].includes(event.keyCode))) {
+                return;
+            }
+            
+            // Only allow 0, 1, and space
+            if (!/[01\s]/.test(key)) {
+                event.preventDefault();
+                showMessage('Only 0, 1, and spaces are allowed in binary code.', 'error');
+            }
+        }
+
+        // Event listeners
+        binaryInput.addEventListener('input', updateTranslation);
+        binaryInput.addEventListener('keydown', validateBinaryInput);
+        clearButton.addEventListener('click', clearInput);
+        hintButton.addEventListener('click', showHint);
+
+        // Initialize the app
+        initializeKeyboard();
+        updateProgress();
+        
+        // Show initial instructions
+        setTimeout(() => {
+            showMessage('Enter 8-bit binary code using 0s and 1s. Complete 10 characters to activate the keyboard.', 'info');
+        }, 1000);
+    </script>
+</body>
+</html>
